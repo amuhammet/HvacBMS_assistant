@@ -152,7 +152,13 @@ function NavItem({ icon, label, active, onClick, count }: { icon: ReactNode; lab
 }
 
 function Dashboard({ overview, trend, project, onCreate, onNavigate }: { overview: Overview | null; trend: Trend | null; project?: Project; onCreate: () => void; onNavigate: (page: Page) => void }) {
-  const chart = useMemo(() => {
+   const todayLabel = new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(new Date()).toUpperCase();
+    const chart = useMemo(() => {
     if (!trend?.points.length) return "";
     const values = trend.points.map((point) => point.value);
     const min = Math.min(...values) - 0.8;
