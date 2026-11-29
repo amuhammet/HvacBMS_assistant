@@ -74,12 +74,7 @@ function App() {
   }, []);
 
   const primaryProject = projects[0];
-  const todayLabel = new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date()).toUpperCase();
+  
 
   async function handleProjectCreated() {
     setWizardOpen(false);
