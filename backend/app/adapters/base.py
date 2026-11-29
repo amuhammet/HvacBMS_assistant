@@ -6,3 +6,6 @@ class DeviceAdapter(Protocol):
 
     def read_points(self) -> list[dict[str, object]]:
         """Return the latest read-only values exposed by this adapter."""
+
+
+BaseAdapter = DeviceAdapter
