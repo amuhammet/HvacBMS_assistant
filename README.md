@@ -5,8 +5,23 @@ React, FastAPI ve SQLite altyapısı üzerine kurulu, yerel öncelikli (local-fi
 
 🗂️ Proje Yapısı (Layout)
 
-Kodu Göster
-Diyagram SVG'sini indir
+
+HvacBMS_assistant/
+├── backend/                  # FastAPI Backend Servisi
+│   └── app/
+│       ├── main.py           # Uygulamanın ana giriş noktası & API entegrasyonu
+│       ├── adapters/         # Endüstriyel Protokol Adaptörleri (Read/Write)
+│       │   ├── base.py       # Standart PointValue şeması ve Soyut Adaptör Sınıfı
+│       │   ├── simulator.py  # Canlı bellek içi (In-Memory) ekipman simülatörü
+│       │   └── modbus.py     # Asenkron Modbus TCP ve RTU (RS-485) adaptörleri
+│       ├── routers/          # API Endpoint/Rota tanımlamaları
+│       │   ├── projects.py   # Proje yönetim servisleri
+│       │   ├── equipment.py  # Saha ekipmanları yönetimi
+│       │   ├── points.py     # Nokta (Point) konfigürasyonları
+│       │   └── control.py    # Canlı veri okuma ve öncelik tabanlı yazma (Write) rotası
+│       └── services/         # BMS Motoru ve Merkezi Yönetim
+│           └── bms_engine.py # Adaptör yaşam döngüsü ve bağlantı yöneticisi
+└── src/                      # Frontend (React + TypeScript + Vite)
 
 🛠️ Sistem Gereksinimleri
 
